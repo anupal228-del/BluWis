@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BluWis Digital Strategy | Hackathon Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bluwis-blue: #0054A6;
+            --bluwis-dark: #003366;
+            --bluwis-light: #E8F1FA;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555;
+            --text-muted: #888;
+            --white: #ffffff;
+            --border: #e0e0e0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--white);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--bluwis-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--bluwis-blue);
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 8rem 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--bluwis-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(180deg, var(--bluwis-light) 0%, var(--white) 100%);
+            text-align: center;
+            padding-top: 10rem;
+        }
+
+        .hero-headline {
+            font-size: 3.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+        }
+
+        .hero-headline span {
+            color: var(--bluwis-blue);
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .hero-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .scroll-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--bluwis-blue);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 2px solid var(--bluwis-blue);
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .scroll-cta:hover {
+            background: var(--bluwis-blue);
+            color: var(--white);
+        }
+
+        /* Problem Section */
+        #problem {
+            background: var(--white);
+        }
+
+        .problem-content {
+            max-width: 800px;
+        }
+
+        .problem-statement {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .problem-points {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .problem-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bluwis-light);
+            border-left: 3px solid var(--bluwis-blue);
+        }
+
+        .problem-point p {
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .problem-point strong {
+            color: var(--bluwis-blue);
+        }
+
+        /* Strategy Section */
+        #strategy {
+            background: var(--bluwis-light);
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .strategy-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .strategy-number {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--bluwis-blue);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .strategy-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .strategy-card ul {
+            list-style: none;
+        }
+
+        .strategy-card li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .strategy-card li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 4px;
+            height: 4px;
+            background: var(--bluwis-blue);
+            border-radius: 50%;
+        }
+
+        /* Website Section */
+        #website {
+            background: var(--white);
+        }
+
+        .website-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .website-column h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--bluwis-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--bluwis-light);
+        }
+
+        .structure-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .structure-item:last-child {
+            border-bottom: none;
+        }
+
+        .structure-page {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .structure-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .ux-principles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .ux-item {
+            padding: 1.25rem;
+            background: var(--bluwis-light);
+            border-radius: 4px;
+        }
+
+        .ux-item p {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* LinkedIn Section */
+        #linkedin {
+            background: var(--bluwis-dark);
+            color: var(--white);
+        }
+
+        #linkedin .section-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #linkedin .section-title {
+            color: var(--white);
+        }
+
+        .linkedin-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .linkedin-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .linkedin-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .linkedin-card ul {
+            list-style: none;
+        }
+
+        .linkedin-card li {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .linkedin-card li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 4px;
+            height: 4px;
+            background: var(--white);
+            border-radius: 50%;
+        }
+
+        /* Ecosystem Section */
+        #ecosystem {
+            background: var(--white);
+            text-align: center;
+        }
+
+        .ecosystem-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .ecosystem-item {
+            text-align: center;
+        }
+
+        .ecosystem-channel {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--bluwis-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .ecosystem-outcome {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .ecosystem-arrow {
+            font-size: 1.5rem;
+            color: var(--border);
+        }
+
+        .closing-statement {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            padding: 3rem;
+            background: var(--bluwis-light);
+            border-radius: 4px;
+        }
+
+        .closing-statement p {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 10%;
+            background: var(--bluwis-dark);
+            text-align: center;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        .footer-team {
+            color: var(--white);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            section {
+                padding: 6rem 5%;
+            }
+
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+
+            .strategy-grid,
+            .linkedin-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .website-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-headline {
+                font-size: 2rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .ecosystem-flow {
+                flex-direction: column;
+            }
+
+            .ecosystem-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">BluWis Strategy</div>
+        <div class="nav-links">
+            <a href="#problem">Challenge</a>
+            <a href="#strategy">Approach</a>
+            <a href="#website">Website</a>
+            <a href="#linkedin">LinkedIn</a>
+            <a href="#ecosystem">Ecosystem</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <p class="hero-meta">BluWis Digital Marketing Hackathon · ITM Skill University</p>
+        <h1 class="hero-headline">
+            Strengthening <span>BluWis'</span> Digital Presence for Enterprise SAP Decision-Makers
+        </h1>
+        <p class="hero-subheadline">
+            A unified website, LinkedIn, and thought-leadership strategy designed to build trust, clarity, and enterprise confidence.
+        </p>
+        <a href="#problem" class="scroll-cta">
+            Scroll to Strategy ↓
+        </a>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem">
+        <div class="problem-content">
+            <p class="section-label">01 — The Challenge</p>
+            <h2 class="section-title">The Enterprise SAP Challenge</h2>
+            <p class="problem-statement">
+                Enterprise SAP buyers operate differently. Understanding their decision-making process is critical to building an effective digital presence.
+            </p>
+            <div class="problem-points">
+                <div class="problem-point">
+                    <p>Enterprise SAP buyers don't trust <strong>"marketing"</strong> — they look for substance and proof</p>
+                </div>
+                <div class="problem-point">
+                    <p>They seek <strong>credibility, expertise, and clarity</strong> before engaging with vendors</p>
+                </div>
+                <div class="problem-point">
+                    <p>Digital presence must reflect <strong>consulting rigor</strong>, not promotional noise</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section id="strategy">
+        <p class="section-label">02 — Our Approach</p>
+        <h2 class="section-title">Strategic Framework</h2>
+        <div class="strategy-grid">
+            <div class="strategy-card">
+                <p class="strategy-number">01</p>
+                <h3>Positioning</h3>
+                <ul>
+                    <li>BluWis as a trusted SAP transformation partner</li>
+                    <li>Focus on business outcomes, not just tools</li>
+                    <li>Enterprise-grade messaging at every touchpoint</li>
+                </ul>
+            </div>
+            <div class="strategy-card">
+                <p class="strategy-number">02</p>
+                <h3>Target Audience</h3>
+                <ul>
+                    <li>Chief Information Officers (CIOs)</li>
+                    <li>Digital Transformation Leaders</li>
+                    <li>IT Heads & Decision Makers</li>
+                </ul>
+            </div>
+            <div class="strategy-card">
+                <p class="strategy-number">03</p>
+                <h3>Digital Role</h3>
+                <ul>
+                    <li>Website → Establish credibility</li>
+                    <li>LinkedIn → Build authority</li>
+                    <li>Content → Earn trust</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Website Section -->
+    <section id="website">
+        <p class="section-label">03 — Website Strategy</p>
+        <h2 class="section-title">Website Revamp: Structure & Messaging</h2>
+        <div class="website-grid">
+            <div class="website-column">
+                <h3>Proposed Site Architecture</h3>
+                <div class="structure-item">
+                    <span class="structure-page">Home</span>
+                    <span class="structure-desc">Clear positioning & value prop</span>
+                </div>
+                <div class="structure-item">
+                    <span class="structure-page">Services</span>
+                    <span class="structure-desc">PLAN / BUILD / RUN framework</span>
+                </div>
+                <div class="structure-item">
+                    <span class="structure-page">Industries</span>
+                    <span class="structure-desc">Oil & Gas, CPG, Manufacturing</span>
+                </div>
+                <div class="structure-item">
+                    <span class="structure-page">Why BluWis</span>
+                    <span class="structure-desc">Key differentiators</span>
+                </div>
+                <div class="structure-item">
+                    <span class="structure-page">Insights</span>
+                    <span class="structure-desc">Thought leadership hub</span>
+                </div>
+                <div class="structure-item">
+                    <span class="structure-page">Contact</span>
+                    <span class="structure-desc">Enterprise-focused CTA</span>
+                </div>
+            </div>
+            <div class="website-column">
+                <h3>UX & Design Principles</h3>
+                <div class="ux-principles">
+                    <div class="ux-item">
+                        <p>Minimal, clean design</p>
+                    </div>
+                    <div class="ux-item">
+                        <p>Executive-friendly reading</p>
+                    </div>
+                    <div class="ux-item">
+                        <p>Clear visual hierarchy</p>
+                    </div>
+                    <div class="ux-item">
+                        <p>Mobile responsive</p>
+                    </div>
+                </div>
+                <h3 style="margin-top: 2rem;">SEO Focus Areas</h3>
+                <div class="ux-principles">
+                    <div class="ux-item">
+                        <p>SAP Clean Core</p>
+                    </div>
+                    <div class="ux-item">
+                        <p>S/4HANA Migration</p>
+                    </div>
+                    <div class="ux-item">
+                        <p>SAP Transformation</p>
+                    </div>
+                    <div class="ux-item">
+                        <p>Enterprise SAP Partner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LinkedIn Section -->
+    <section id="linkedin">
+        <p class="section-label">04 — LinkedIn Strategy</p>
+        <h2 class="section-title">LinkedIn Authority & Growth</h2>
+        <div class="linkedin-grid">
+            <div class="linkedin-card">
+                <h3>Content Pillars</h3>
+                <ul>
+                    <li>SAP & Clean Core insights</li>
+                    <li>Transformation point-of-view</li>
+                    <li>Leadership expertise stories</li>
+                    <li>Industry-specific challenges</li>
+                </ul>
+            </div>
+            <div class="linkedin-card">
+                <h3>Publishing Cadence</h3>
+                <ul>
+                    <li>3 posts per week</li>
+                    <li>Optimal days: Tue–Thu</li>
+                    <li>Insight-led, not promotional</li>
+                    <li>Mix of formats: text, carousel, video</li>
+                </ul>
+            </div>
+            <div class="linkedin-card">
+                <h3>Campaign Approach</h3>
+                <ul>
+                    <li>Target: CIOs & IT leaders</li>
+                    <li>Thought leadership ads</li>
+                    <li>Metrics: engagement, followers</li>
+                    <li>Profile visits → website traffic</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section id="ecosystem">
+        <p class="section-label">05 — The Vision</p>
+        <h2 class="section-title">One Unified Digital Ecosystem</h2>
+        <div class="ecosystem-flow">
+            <div class="ecosystem-item">
+                <p class="ecosystem-channel">Website</p>
+                <p class="ecosystem-outcome">Trust</p>
+            </div>
+            <span class="ecosystem-arrow">→</span>
+            <div class="ecosystem-item">
+                <p class="ecosystem-channel">LinkedIn</p>
+                <p class="ecosystem-outcome">Authority</p>
+            </div>
+            <span class="ecosystem-arrow">→</span>
+            <div class="ecosystem-item">
+                <p class="ecosystem-channel">Content</p>
+                <p class="ecosystem-outcome">Credibility</p>
+            </div>
+        </div>
+        <div class="closing-statement">
+            <p>
+                This approach ensures BluWis' digital presence consistently reinforces <strong>trust, expertise, and enterprise confidence</strong> at every touchpoint.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">BluWis Digital Marketing Hackathon 2026</p>
+        <p class="footer-team">ITM Skill University</p>
+    </footer>
+
+    <!-- Smooth scroll enhancement -->
+    <script>
+        // Add subtle scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Make hero visible immediately
+        document.getElementById('hero').style.opacity = '1';
+        document.getElementById('hero').style.transform = 'translateY(0)';
+    </script>
+</body>
+</html>
